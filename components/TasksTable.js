@@ -4,30 +4,71 @@ class TasksTable extends HTMLElement {
         this.attachShadow({ mode: 'open' });
         this.shadowRoot.innerHTML = `
             <style>
+                :host {
+                    --primary-color: #4A90E2;
+                    --secondary-color: #F5A623;
+                    --danger-color: #E74C3C;
+                    --light-gray-color: #f8f9fa;
+                    --border-color: #e0e0e0;
+                }
                 table {
                     width: 100%;
                     border-collapse: collapse;
+                    margin-bottom: 1rem;
                 }
                 th, td {
-                    border: 1px solid #ccc;
-                    padding: 8px;
+                    border: 1px solid var(--border-color);
+                    padding: 12px;
                     text-align: left;
+                    vertical-align: middle;
                 }
                 th {
-                    background-color: #f2f2f2;
+                    background-color: var(--light-gray-color);
+                    color: var(--primary-color);
+                    font-weight: 500;
                 }
-                .task-row {
-                    margin-bottom: 5px;
+                input[type="text"] {
+                    width: 100%;
+                    padding: 10px;
+                    border: 1px solid var(--border-color);
+                    border-radius: 4px;
+                    box-sizing: border-box;
+                    transition: border-color 0.3s ease;
                 }
-                input {
-                    width: 95%;
+                input[type="text"]:focus {
+                    border-color: var(--primary-color);
+                    outline: none;
                 }
-                button {
-                    padding: 5px 10px;
-                    background-color: #ff4d4d;
+                .remove-row {
+                    background-color: var(--danger-color);
                     color: white;
                     border: none;
+                    border-radius: 50%;
+                    width: 30px;
+                    height: 30px;
                     cursor: pointer;
+                    font-weight: bold;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: background-color 0.3s ease;
+                }
+                .remove-row:hover {
+                    background-color: #c0392b;
+                }
+                #add-row {
+                    background-color: var(--primary-color);
+                    color: white;
+                    border: none;
+                    border-radius: 4px;
+                    padding: 10px 15px;
+                    cursor: pointer;
+                    font-weight: 500;
+                    transition: background-color 0.3s ease;
+                    margin-top: 1rem;
+                }
+                #add-row:hover {
+                    background-color: #357ABD;
                 }
             </style>
             <table>
@@ -36,13 +77,13 @@ class TasksTable extends HTMLElement {
                         <th>Specific Tasks</th>
                         <th>Tools Required</th>
                         <th>Skillset</th>
-                        <th></th>
+                        <th>Action</th>
                     </tr>
                 </thead>
                 <tbody id="task-body">
                 </tbody>
             </table>
-            <button id="add-row">Add Task</button>
+            <button id="add-row">+ Add Task</button>
         `;
 
         this.shadowRoot.getElementById('add-row').addEventListener('click', () => this.addRow());
