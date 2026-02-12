@@ -1,42 +1,95 @@
 const knowledgeBase = {
-    automation: ['data entry', 'reporting', 'scheduling', 'processing', 'excel'],
-    augmentation: ['analysis', 'planning', 'designing', 'writing', 'power bi'],
-    human: ['strategy', 'leadership', 'coaching', 'relationship', 'development']
+    automation: ['data entry', 'reporting', 'scheduling', 'processing', 'excel', 'repetitive', 'routine'],
+    augmentation: ['analysis', 'planning', 'designing', 'writing', 'power bi', 'optimize', 'troubleshoot'],
+    human: ['strategy', 'leadership', 'coaching', 'relationship', 'development', 'negotiation', 'emotional intelligence']
 };
 
 export function analyzeJob(jobTitle, jobDescription, tasks) {
     let automationScore = 0;
     let augmentationScore = 0;
     let humanScore = 0;
+    let uncertaintyScore = 0;
 
-    const allText = [jobTitle, jobDescription, ...tasks.map(t => `${t.task} ${t.tools} ${t.skills}`)].join(' ').toLowerCase();
-
+    // Initial scoring based on title and description
+    const jobHeaderText = `${jobTitle} ${jobDescription}`.toLowerCase();
     knowledgeBase.automation.forEach(keyword => {
-        if (allText.includes(keyword)) automationScore++;
+        if (jobHeaderText.includes(keyword)) automationScore++;
     });
-
     knowledgeBase.augmentation.forEach(keyword => {
-        if (allText.includes(keyword)) augmentationScore++;
+        if (jobHeaderText.includes(keyword)) augmentationScore++;
     });
-
     knowledgeBase.human.forEach(keyword => {
-        if (allText.includes(keyword)) humanScore++;
+        if (jobHeaderText.includes(keyword)) humanScore++;
     });
 
-    const total = automationScore + augmentationScore + humanScore;
+    // Task-specific scoring
+    tasks.forEach(task => {
+        const taskText = `${task.task} ${task.tools} ${task.skills}`.toLowerCase();
+        if (!taskText.trim()) return; // Skip empty tasks
+
+        let isClassified = false;
+
+        knowledgeBase.automation.forEach(keyword => {
+            if (taskText.includes(keyword)) {
+                automationScore++;
+                isClassified = true;
+            }
+        });
+
+        knowledgeBase.augmentation.forEach(keyword => {
+            if (taskText.includes(keyword)) {
+                augmentationScore++;
+                isClassified = true;
+            }
+        });
+
+        knowledgeBase.human.forEach(keyword => {
+            if (taskText.includes(keyword)) {
+                humanScore++;
+                isClassified = true;
+            }
+        });
+
+        if (!isClassified) {
+            uncertaintyScore++;
+        }
+    });
+
+    const total = automationScore + augmentationScore + humanScore + uncertaintyScore;
+    if (total === 0) {
+        return {
+            percentages: { automation: 0, augmentation: 0, human: 0, uncertainty: 100 },
+            qualitativeAnalysis: "Please enter a job title, description, and at least one task to begin the analysis."
+        };
+    }
+
     const percentages = {
-        automation: total === 0 ? 0 : (automationScore / total) * 100,
-        augmentation: total === 0 ? 0 : (augmentationScore / total) * 100,
-        human: total === 0 ? 0 : (humanScore / total) * 100
+        automation: (automationScore / total) * 100,
+        augmentation: (augmentationScore / total) * 100,
+        human: (humanScore / total) * 100,
+        uncertainty: (uncertaintyScore / total) * 100,
     };
 
-    let qualitativeAnalysis = "";
-    if (percentages.automation > 50) {
-        qualitativeAnalysis = 'This role has a high potential for automation. Consider redesigning the job to focus on more strategic tasks.';
-    } else if (percentages.augmentation > 50) {
-        qualitativeAnalysis = 'This role has a high potential for augmentation. AI tools could significantly enhance productivity and decision-making.';
-    } else {
-        qualitativeAnalysis = 'This role appears to be centered on uniquely human skills. AI can still play a supportive role, but the core functions require human ingenuity.';
+    let qualitativeAnalysis = "### Detailed Job Redesign Analysis\n\n";
+    const primaryCategory = Object.keys(percentages).reduce((a, b) => percentages[a] > percentages[b] ? a : b);
+
+    switch (primaryCategory) {
+        case 'automation':
+            qualitativeAnalysis += "**High Potential for Automation:** A significant portion of this role involves repetitive or data-driven tasks. \n\n**Recommendation:** Identify the most time-consuming, routine tasks and explore AI tools to automate them. This could free up the employee to focus on higher-value activities that require critical thinking and problem-solving. Look into robotic process automation (RPA) or specific software that handles data processing and reporting.";
+            break;
+        case 'augmentation':
+            qualitativeAnalysis += "**Prime for Augmentation:** This role can be significantly enhanced with AI tools. The tasks involve complex analysis, planning, or creative work where AI can act as a powerful assistant. \n\n**Recommendation:** Introduce AI-powered tools for data analysis (like Power BI with AI features), content creation assistants, or design tools. This will boost productivity, improve the quality of work, and allow the employee to tackle more complex challenges.";
+            break;
+        case 'human':
+            qualitativeAnalysis += "**Human-Centric Role:** The core responsibilities of this job rely heavily on uniquely human skills like leadership, strategic thinking, emotional intelligence, and relationship building. \n\n**Recommendation:** Focus on leveraging AI to support, not replace, these core functions. AI can handle administrative tasks (scheduling, email sorting) to free up more time for strategic work and human interaction. AI can also provide data-driven insights to inform better decision-making.";
+            break;
+        case 'uncertainty':
+             qualitativeAnalysis += "**High Uncertainty:** The tasks for this role are not clearly defined or do not align well with the analysis model. \n\n**Recommendation:** Please provide more specific details about the tasks, tools, and skills required. Use descriptive language and avoid jargon where possible. The more detailed the input, the more accurate the analysis will be.";
+             break;
+    }
+
+    if (percentages.uncertainty > 20 && primaryCategory !== 'uncertainty') {
+        qualitativeAnalysis += `\n\n**Note on Uncertainty:** There is a ${Math.round(percentages.uncertainty)}% level of uncertainty in this analysis. This suggests some tasks are not well-defined or fall outside of clear automation, augmentation, or human-centric categories. Refining the task descriptions could yield a more precise analysis.`;
     }
 
     return {

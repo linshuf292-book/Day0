@@ -10,6 +10,7 @@ class AnalysisDashboard extends HTMLElement {
                     --automation-color: #E74C3C;
                     --augmentation-color: #F5A623;
                     --human-color: #2ECC71;
+                    --uncertainty-color: #95a5a6;
                     --background-color: #f8f9fa;
                     --border-color: #e0e0e0;
                     --text-color: #333;
@@ -36,7 +37,7 @@ class AnalysisDashboard extends HTMLElement {
                     flex-direction: column;
                     align-items: center;
                     justify-content: flex-end;
-                    width: 30%;
+                    width: 24%;
                 }
                 .bar {
                     width: 50px;
@@ -60,6 +61,9 @@ class AnalysisDashboard extends HTMLElement {
                 #human-bar {
                     background-color: var(--human-color);
                 }
+                #uncertainty-bar {
+                    background-color: var(--uncertainty-color);
+                }
                 #qualitative-analysis {
                     background-color: var(--background-color);
                     padding: 1.5rem;
@@ -68,6 +72,9 @@ class AnalysisDashboard extends HTMLElement {
                 }
                 #qualitative-analysis h3 {
                     margin-top: 0;
+                    color: var(--primary-color);
+                }
+                #qualitative-analysis strong {
                     color: var(--primary-color);
                 }
             </style>
@@ -85,6 +92,10 @@ class AnalysisDashboard extends HTMLElement {
                         <div id="human-bar" class="bar"></div>
                         <div class="bar-label">Human</div>
                     </div>
+                    <div class="bar-container">
+                        <div id="uncertainty-bar" class="bar"></div>
+                        <div class="bar-label">Uncertainty</div>
+                    </div>
                 </div>
             </div>
             <div id="qualitative-analysis">
@@ -100,6 +111,7 @@ class AnalysisDashboard extends HTMLElement {
         const automationBar = this.shadowRoot.getElementById('automation-bar');
         const augmentationBar = this.shadowRoot.getElementById('augmentation-bar');
         const humanBar = this.shadowRoot.getElementById('human-bar');
+        const uncertaintyBar = this.shadowRoot.getElementById('uncertainty-bar');
 
         automationBar.style.height = `${percentages.automation}%`;
         automationBar.textContent = `${Math.round(percentages.automation)}%`;
@@ -107,12 +119,11 @@ class AnalysisDashboard extends HTMLElement {
         augmentationBar.textContent = `${Math.round(percentages.augmentation)}%`;
         humanBar.style.height = `${percentages.human}%`;
         humanBar.textContent = `${Math.round(percentages.human)}%`;
+        uncertaintyBar.style.height = `${percentages.uncertainty}%`;
+        uncertaintyBar.textContent = `${Math.round(percentages.uncertainty)}%`;
 
         const qualitativeAnalysisEl = this.shadowRoot.getElementById('qualitative-analysis');
-        qualitativeAnalysisEl.innerHTML = `
-            <h3>Job Redesign Recommendations</h3>
-            <p>${qualitativeAnalysis}</p>
-        `;
+        qualitativeAnalysisEl.innerHTML = qualitativeAnalysis.replace(/\n/g, '<br>').replace(/### (.*)/g, '<h3>$1</h3>').replace(/\*\*(.*)\*\*/g, '<strong>$1</strong>');
     }
 }
 
