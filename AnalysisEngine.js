@@ -70,26 +70,31 @@ export function analyzeJob(jobTitle, jobDescription, tasks) {
         uncertainty: (uncertaintyScore / total) * 100,
     };
 
+    const roundedAutomation = Math.round(percentages.automation);
+    const roundedAugmentation = Math.round(percentages.augmentation);
+    const roundedHuman = Math.round(percentages.human);
+    const roundedUncertainty = Math.round(percentages.uncertainty);
+
     let qualitativeAnalysis = "### Detailed Job Redesign Analysis\n\n";
     const primaryCategory = Object.keys(percentages).reduce((a, b) => percentages[a] > percentages[b] ? a : b);
 
     switch (primaryCategory) {
         case 'automation':
-            qualitativeAnalysis += "**High Potential for Automation:** A significant portion of this role involves repetitive or data-driven tasks. \n\n**Recommendation:** Identify the most time-consuming, routine tasks and explore AI tools to automate them. This could free up the employee to focus on higher-value activities that require critical thinking and problem-solving. Look into robotic process automation (RPA) or specific software that handles data processing and reporting.";
+            qualitativeAnalysis += `**High Potential for Automation:** With **${roundedAutomation}%** of tasks suited for automation, a significant portion of this role involves repetitive or data-driven tasks. \n\n**Recommendation:** Identify the most time-consuming, routine tasks and explore AI tools to automate them. This could free up the employee to focus on higher-value activities. Look into robotic process automation (RPA) or specific software that handles data processing and reporting. A further **${roundedAugmentation}%** of tasks could be augmented by AI.`;
             break;
         case 'augmentation':
-            qualitativeAnalysis += "**Prime for Augmentation:** This role can be significantly enhanced with AI tools. The tasks involve complex analysis, planning, or creative work where AI can act as a powerful assistant. \n\n**Recommendation:** Introduce AI-powered tools for data analysis (like Power BI with AI features), content creation assistants, or design tools. This will boost productivity, improve the quality of work, and allow the employee to tackle more complex challenges.";
+            qualitativeAnalysis += `**Prime for Augmentation:** This role can be significantly enhanced with AI tools, with **${roundedAugmentation}%** of tasks suitable for augmentation. The tasks involve complex analysis, planning, or creative work where AI can act as a powerful assistant. \n\n**Recommendation:** Introduce AI-powered tools for data analysis (like Power BI with AI features), content creation assistants, or design tools. This will boost productivity and improve work quality. An additional **${roundedAutomation}%** of tasks show potential for full automation.`;
             break;
         case 'human':
-            qualitativeAnalysis += "**Human-Centric Role:** The core responsibilities of this job rely heavily on uniquely human skills like leadership, strategic thinking, emotional intelligence, and relationship building. \n\n**Recommendation:** Focus on leveraging AI to support, not replace, these core functions. AI can handle administrative tasks (scheduling, email sorting) to free up more time for strategic work and human interaction. AI can also provide data-driven insights to inform better decision-making.";
+            qualitativeAnalysis += `**Human-Centric Role:** The core responsibilities of this job, making up **${roundedHuman}%** of the tasks, rely heavily on uniquely human skills like leadership, strategic thinking, and relationship building. \n\n**Recommendation:** Focus on leveraging AI to support, not replace, these core functions. AI can handle administrative tasks (scheduling, email sorting) to free up more time for strategic work. About **${roundedAugmentation}%** of the tasks can be augmented with AI to provide data-driven insights for better decision-making.`;
             break;
         case 'uncertainty':
-             qualitativeAnalysis += "**High Uncertainty:** The tasks for this role are not clearly defined or do not align well with the analysis model. \n\n**Recommendation:** Please provide more specific details about the tasks, tools, and skills required. Use descriptive language and avoid jargon where possible. The more detailed the input, the more accurate the analysis will be.";
+             qualitativeAnalysis += `**High Uncertainty (${roundedUncertainty}%):** The tasks for this role are not clearly defined or do not align well with the analysis model. \n\n**Recommendation:** Please provide more specific details about the tasks, tools, and skills required. Use descriptive language and avoid jargon where possible. The more detailed the input, the more accurate the analysis will be.`;
              break;
     }
 
     if (percentages.uncertainty > 20 && primaryCategory !== 'uncertainty') {
-        qualitativeAnalysis += `\n\n**Note on Uncertainty:** There is a ${Math.round(percentages.uncertainty)}% level of uncertainty in this analysis. This suggests some tasks are not well-defined or fall outside of clear automation, augmentation, or human-centric categories. Refining the task descriptions could yield a more precise analysis.`;
+        qualitativeAnalysis += `\n\n**Note on Uncertainty:** There is a ${roundedUncertainty}% level of uncertainty in this analysis. This suggests some tasks are not well-defined. Refining the task descriptions could yield a more precise analysis.`;
     }
 
     return {
