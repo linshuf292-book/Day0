@@ -1,3 +1,5 @@
+import { linkedInKnowledgeBase } from './LinkedInKnowledgeBase.js';
+
 const knowledgeBase = {
     automation: ['data entry', 'reporting', 'scheduling', 'processing', 'excel', 'repetitive', 'routine'],
     augmentation: ['analysis', 'planning', 'designing', 'writing', 'power bi', 'optimize', 'troubleshoot'],
@@ -101,4 +103,21 @@ export function analyzeJob(jobTitle, jobDescription, tasks) {
         percentages,
         qualitativeAnalysis
     };
+}
+
+export function benchmarkAnalysis(jobTitle) {
+    const title = jobTitle.toLowerCase();
+    if (linkedInKnowledgeBase[title]) {
+        const benchmark = linkedInKnowledgeBase[title];
+        return {
+            found: true,
+            commonTasks: benchmark.commonTasks,
+            augmentationRecommendations: benchmark.augmentationRecommendations
+        };
+    } else {
+        return {
+            found: false,
+            message: "This job title was not found in our knowledge base. The benchmark analysis is most effective for common job titles."
+        };
+    }
 }
