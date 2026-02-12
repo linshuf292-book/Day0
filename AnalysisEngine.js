@@ -111,6 +111,7 @@ export function benchmarkAnalysis(jobTitle) {
         const benchmark = linkedInKnowledgeBase[title];
         return {
             found: true,
+            title: jobTitle,
             commonTasks: benchmark.commonTasks,
             augmentationRecommendations: benchmark.augmentationRecommendations
         };
@@ -120,4 +121,41 @@ export function benchmarkAnalysis(jobTitle) {
             message: "This job title was not found in our knowledge base. The benchmark analysis is most effective for common job titles."
         };
     }
+}
+
+export function analyzeCommonSkillsAndTools(history) {
+    const skillCounts = {};
+    const toolCounts = {};
+
+    history.forEach(entry => {
+        entry.tasks.forEach(task => {
+            if (task.skills) {
+                const skills = task.skills.split(',').map(s => s.trim().toLowerCase()).filter(s => s);
+                skills.forEach(skill => {
+                    skillCounts[skill] = (skillCounts[skill] || 0) + 1;
+                });
+            }
+            if (task.tools) {
+                const tools = task.tools.split(',').map(t => t.trim().toLowerCase()).filter(t => t);
+                tools.forEach(tool => {
+                    toolCounts[tool] = (toolCounts[tool] || 0) + 1;
+                });
+            }
+        });
+    });
+
+    const sortedSkills = Object.entries(skillCounts)
+        .map(([skill, count]) => ({ skill, count }))
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 5);
+
+    const sortedTools = Object.entries(toolCounts)
+        .map(([tool, count]) => ({ tool, count }))
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 5);
+
+    return {
+        skills: sortedSkills,
+        tools: sortedTools,
+    };
 }

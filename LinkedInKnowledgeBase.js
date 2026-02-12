@@ -22,5 +22,14 @@ export const linkedInKnowledgeBase = {
             { task: 'data analysis', tool: 'AI-driven data analysis platforms', benefit: 'Uncover deeper insights and anomalies in financial data.' },
             { task: 'investment research', tool: 'AI-powered research assistants', benefit: 'Quickly summarize market news and research reports.' }
         ]
+    },
+    'business analyst': {
+        commonTasks: ['gather and document business requirements', 'translate requirements into technical specifications', 'analyze and optimize business processes', 'track project progress and mitigate risks', 'manage JIRA tickets and project documentation', 'liaise between technical teams and clients', 'create and maintain Power BI dashboards'],
+        augmentationRecommendations: [
+            { task: 'gather and document business requirements', tool: 'AI-powered tools to analyze existing documentation and suggest requirements', benefit: 'Accelerate the requirements gathering process and ensure completeness.' },
+            { task: 'analyze and optimize business processes', tool: 'Process mining tools to identify bottlenecks and suggest improvements', benefit: 'Data-driven insights into process optimization opportunities.' },
+            { task: 'track project progress and mitigate risks', tool: 'AI-powered project management assistants to predict delays and suggest resource allocation adjustments', benefit: 'Proactive risk mitigation and improved project predictability.' },
+            { task: 'create and maintain Power BI dashboards', tool: 'AI features in Power BI to generate insights and create narratives from data automatically', benefit: 'Faster time to insight and more compelling data storytelling.' }
+        ]
     }
 };

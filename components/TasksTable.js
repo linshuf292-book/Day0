@@ -95,14 +95,14 @@ class TasksTable extends HTMLElement {
         }
     }
 
-    addRow() {
+    addRow(task = '', tools = '', skills = '') {
         const tbody = this.shadowRoot.getElementById('task-body');
         const row = document.createElement('tr');
         row.classList.add('task-row');
         row.innerHTML = `
-            <td><input type="text" class="task-input" placeholder="e.g., Analyze sales data"></td>
-            <td><input type="text" class="tools-input" placeholder="e.g., Power BI, Excel"></td>
-            <td><input type="text" class="skill-input" placeholder="e.g., Data Analysis"></td>
+            <td><input type="text" class="task-input" placeholder="e.g., Analyze sales data" value="${task}"></td>
+            <td><input type="text" class="tools-input" placeholder="e.g., Power BI, Excel" value="${tools}"></td>
+            <td><input type="text" class="skill-input" placeholder="e.g., Data Analysis" value="${skills}"></td>
             <td><button class="remove-row">X</button></td>
         `;
         tbody.appendChild(row);
@@ -128,6 +128,18 @@ class TasksTable extends HTMLElement {
             });
         });
         return tasks;
+    }
+
+    setTasks(tasks) {
+        const tbody = this.shadowRoot.getElementById('task-body');
+        tbody.innerHTML = ''; // Clear existing rows
+        if (tasks && tasks.length > 0) {
+            tasks.forEach(task => {
+                this.addRow(task.task, task.tools, task.skills);
+            });
+        } else {
+            this.addRow(); // Add one empty row if there are no tasks
+        }
     }
 }
 

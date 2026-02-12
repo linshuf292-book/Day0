@@ -13,26 +13,43 @@
     </header>
 
     <main>
-        <section class="input-section">
-            <h2>Job Details</h2>
-            <input type="text" id="jobTitle" placeholder="Enter Job Title">
-            <textarea id="jobDescription" placeholder="Paste the full job description here..."></textarea>
-        </section>
+        <div class="main-container">
+            <div class="left-panel">
+                <section class="input-section">
+                    <h2>Job Details</h2>
+                    <input type="text" id="jobTitle" placeholder="Enter Job Title">
+                    <textarea id="jobDescription" placeholder="Paste the full job description here..."></textarea>
+                    <button id="saveAnalysis">Save Analysis</button>
+                </section>
+        
+                <section class="task-section">
+                    <h2>Task Breakdown</h2>
+                    <tasks-table></tasks-table>
+                </section>
 
-        <section class="task-section">
-            <h2>Task Breakdown</h2>
-            <tasks-table></tasks-table>
-        </section>
+                <section class="history-section">
+                    <h2>History</h2>
+                    <history-panel></history-panel>
+                </section>
+            </div>
+    
+            <div class="right-panel">
+                <section class="analysis-section">
+                    <h2>Analysis Dashboard</h2>
+                    <analysis-dashboard></analysis-dashboard>
+                </section>
+        
+                <section class="benchmark-section">
+                    <h2>Benchmark Analysis</h2>
+                    <benchmark-analysis></benchmark-analysis>
+                </section>
 
-        <section class="analysis-section">
-            <h2>Analysis Dashboard</h2>
-            <analysis-dashboard></analysis-dashboard>
-        </section>
-
-        <section class="benchmark-section">
-            <h2>Benchmark Analysis</h2>
-            <benchmark-analysis></benchmark-analysis>
-        </section>
+                <section class="skills-tools-section">
+                    <h2>Common Skills & Tools Analysis</h2>
+                    <skills-and-tools-analysis></skills-and-tools-analysis>
+                </section>
+            </div>
+        </div>
     </main>
 
     <script src="main.js" type="module"></script>

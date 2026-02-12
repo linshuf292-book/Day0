@@ -28,6 +28,11 @@ class BenchmarkAnalysis extends HTMLElement {
                 strong {
                     color: var(--primary-color);
                 }
+                .comparison-section {
+                    margin-top: 1.5rem;
+                    padding-top: 1rem;
+                    border-top: 1px solid var(--border-color);
+                }
             </style>
             <div id="benchmark-container">
                 <h3>Benchmark Analysis</h3>
@@ -38,7 +43,7 @@ class BenchmarkAnalysis extends HTMLElement {
         `;
     }
 
-    updateBenchmark(benchmark) {
+    updateBenchmark(benchmark, userTasks) {
         const benchmarkContent = this.shadowRoot.getElementById('benchmark-content');
         if (benchmark.found) {
             let recommendationsHtml = '<ul>';
@@ -47,13 +52,31 @@ class BenchmarkAnalysis extends HTMLElement {
             });
             recommendationsHtml += '</ul>';
 
+            const userTaskTexts = userTasks.map(t => t.task.toLowerCase());
+            const similarTasks = benchmark.commonTasks.filter(bt => userTaskTexts.some(ut => ut.includes(bt.substring(0, 15)))); // Simple similarity check
+
+            let comparisonHtml = '';
+            if(similarTasks.length > 0) {
+                comparisonHtml = `
+                    <div class="comparison-section">
+                        <h4>Comparison with Your Input:</h4>
+                        <p>Your job description shares similarities with the benchmark for this role. Specifically, the following tasks align:</p>
+                        <ul>
+                            ${similarTasks.map(task => `<li>${task}</li>`).join('')}
+                        </ul>
+                        <p>This suggests that the AI augmentation strategies recommended for the benchmark role are highly relevant to your position.</p>
+                    </div>
+                `;
+            }
+
             benchmarkContent.innerHTML = `
-                <h4>Common Tasks for this Role:</h4>
+                <h4>Common Tasks for the <em>${benchmark.title}</em> Role:</h4>
                 <ul>
                     ${benchmark.commonTasks.map(task => `<li>${task}</li>`).join('')}
                 </ul>
                 <h4>AI Augmentation Recommendations from our Knowledge Base:</h4>
                 ${recommendationsHtml}
+                ${comparisonHtml}
             `;
         } else {
             benchmarkContent.innerHTML = `<p>${benchmark.message}</p>`;
