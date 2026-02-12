@@ -30,3 +30,13 @@
 [debug] [2026-02-12T03:47:51.529Z] > authorizing via signed-in user (shuflin@gmail.com)
 [debug] [2026-02-12T03:47:51.529Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
 [debug] [2026-02-12T03:47:51.530Z] > authorizing via signed-in user (shuflin@gmail.com)
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2026-02-12T07:16:08.333Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2026-02-12T07:16:16.766Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2026-02-12T07:16:16.773Z] >>> [apiv2][query] POST https://auth.firebase.tools/attest [none]
+[debug] [2026-02-12T07:16:16.775Z] >>> [apiv2][body] POST https://auth.firebase.tools/attest {"session_id":"c40f1cff-13db-4d35-9dfd-101a2f0aa206"}
+[debug] [2026-02-12T07:16:17.197Z] <<< [apiv2][status] POST https://auth.firebase.tools/attest 200
+[debug] [2026-02-12T07:16:17.198Z] <<< [apiv2][body] POST https://auth.firebase.tools/attest {"token":"DaMOIkxN2Toih0ehmn8yW1c1daVN2QosS_8tfXUFt7E"}

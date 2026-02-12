@@ -1,44 +1,33 @@
-# AI Job Role Designer - Blueprint
+
+# Human+ Application Blueprint
 
 ## Overview
 
-This application is a web-based tool designed to assist HR professionals and team leaders in designing and defining job roles in the context of AI transformation. It provides a structured interface for creating new roles, suggesting relevant skills, and generating job descriptions. The application also includes an AI-powered analysis tool to evaluate job roles for their automation or augmentation potential.
+Human+ is a web-based application designed to be a strategic partner in AI-driven job redesign. It allows users to input job details, break down the role into specific tasks, and then receive an analysis of how AI can automate, augment, or leave tasks to humans. This helps organizations strategically redesign jobs for the future of work.
 
-## Design and Features (Version 1.0)
+## Implemented Features
 
-*   **Status:** Implemented
+### Core Application
+*   **Job Input:** Users can input a job title and a full job description.
+*   **Task Breakdown:** An interactive table allows users to add, remove, and define specific tasks, the tools required for those tasks, and the skillsets involved.
+*   **Analysis Dashboard:** Displays the results of the job analysis.
 
-### Visual Design
+### Web Components
+*   **`<tasks-table>`:** A custom element that provides the interactive table for task input. It allows for dynamic adding and removing of task rows.
+*   **`<analysis-dashboard>`:** A custom element to display the analysis. It currently shows a placeholder for a chart and qualitative analysis.
 
-*   **Aesthetic:** Modern, clean, and professional with a "bold" feel.
-*   **Color Palette:** A vibrant palette with a mix of professional blues, energetic accents, and neutral grays.
-*   **Typography:** Expressive and hierarchical fonts to guide the user's attention.
-*   **Layout:** A responsive layout for a seamless experience on different devices.
-*   **Effects:** Subtle noise texture, multi-layered drop shadows, and glow effects on interactive elements.
+### Analysis Engine
+*   **`AnalysisEngine.js`:** A module containing the core logic for analyzing the job data.
+*   **Keyword-Based Analysis:** The engine uses a simple keyword-based approach to score tasks against three categories: automation, augmentation, and human-centric.
+*   **Qualitative Feedback:** Based on the analysis scores, the application provides a brief qualitative summary with recommendations.
 
-### Core Features
+### Styling
+*   **Modern CSS:** The application has a clean and modern look and feel, with a responsive layout.
 
-*   **Job Role Creation Form:** A form for inputting job role details (title, department, summary, etc.).
-*   **Real-time Preview:** A `role-card` component that updates in real-time.
-*   **AI-Powered Suggestions (Mocked):** A "Generate with AI" button to pre-fill the form with sample data.
-*   **Component-Based Architecture:** Using Web Components (`<job-role-form>`, `<role-card>`, `<skill-tag>`).
+## Current Plan
 
-## AI-Powered Job Analysis (Version 2.0)
+The current plan is to integrate Firebase for backend services and data persistence.
 
-*   **Status:** Implemented
-
-1.  **Update `blueprint.md`:** Document the new AI analysis feature. (Completed)
-2.  **Create a New `ai-analyzer` Web Component:** This component will provide the UI for the new feature.
-    *   A `<textarea>` for users to paste a job description or role details.
-    *   An "Analyze" button to trigger the analysis.
-    *   A dedicated area to display the analysis results. (Completed)
-3.  **Implement (Simulated) AI Analysis Logic:**
-    *   **Keyword-based Skill Extraction:** The logic will scan the input text for predefined keywords associated with specific skills. (Completed)
-    *   **Automation/Augmentation Quantification:** Each keyword will have an associated "automation potential" score. (Completed)
-    *   **Generate Advice:** Based on the calculated percentage, the tool will advise whether the role is a good candidate for **Automation**, **Augmentation**, or is primarily **Human-Centric**. (Completed)
-4.  **Integrate the New Component:**
-    *   Add the `<ai-analyzer>` component to the `index.html` file. (Completed)
-    *   Import and register the new component in `main.js`. (Completed)
-    *   Add styles for the new component to ensure it matches the existing design aesthetic. (Completed)
-5.  **Review and Refine:** Test the new feature for functionality and user experience. (Completed)
-
+*   **Firebase Setup:** Initialize Firebase in the project.
+*   **User Authentication:** Add Firebase Authentication to allow users to sign in and save their work.
+*   **Data Persistence:** Use Firestore to save and retrieve job analysis data.

@@ -3,27 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Job Role Designer</title>
+    <title>Human+</title>
     <link rel="stylesheet" href="style.css">
-    <script src="main.js" type="module" defer></script>
 </head>
 <body>
     <header>
-        <h1>AI Job Role Designer</h1>
+        <h1>Human+</h1>
+        <p>Your strategic partner in AI-driven job redesign.</p>
     </header>
+
     <main>
-        <section class="form-section">
-            <job-role-form></job-role-form>
+        <section class="input-section">
+            <h2>Job Details</h2>
+            <input type="text" id="jobTitle" placeholder="Enter Job Title">
+            <textarea id="jobDescription" placeholder="Paste the full job description here..."></textarea>
         </section>
-        <section class="preview-section">
-            <role-card></role-card>
+
+        <section class="task-section">
+            <h2>Task Breakdown</h2>
+            <tasks-table></tasks-table>
         </section>
-        <section class="analyzer-section">
-            <ai-analyzer></ai-analyzer>
+
+        <section class="analysis-section">
+            <h2>Analysis Dashboard</h2>
+            <analysis-dashboard></analysis-dashboard>
         </section>
     </main>
-    <footer>
-        <p>Powered by Gemini</p>
-    </footer>
+
+    <script src="main.js" type="module"></script>
 </body>
 </html>
