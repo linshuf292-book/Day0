@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Individual Dashboard | Human+</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">Human+</div>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-main">
+        <div class="dashboard-container">
+            <section class="input-section card">
+                <h2>Chart Your Career Trajectory</h2>
+                <p>Upload your CV to receive a comprehensive, AI-powered analysis of your skills and career path. Understand your automation potential and discover new opportunities for growth.</p>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="contact-number">Contact Number (Optional)</label>
+                    <input type="text" id="contact-number" placeholder="+1 (555) 123-4567">
+                </div>
+                <div class="form-group">
+                    <label for="cv-upload">Upload Your CV (.pdf, .doc, .docx)</label>
+                    <input type="file" id="cv-upload" accept=".pdf,.doc,.docx">
+                </div>
+                <button id="analyze-cv" class="cta-button">Analyze My Future</button>
+            </section>
+
+            <div class="results-grid">
+                <section class="analysis-section card">
+                    <h3>Your AI Impact Score</h3>
+                    <individual-dashboard></individual-dashboard>
+                </section>
+
+                <section class="career-advisory-section card">
+                    <h3>AI-Powered Career Advisory</h3>
+                    <career-advisory></career-advisory>
+                </section>
+
+                <section class="personality-test-section card">
+                    <h3>Discover Your Work Style (Free)</h3>
+                    <personality-test></personality-test>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Human+. All rights reserved.</p>
+    </footer>
+
+    <script src="firebase-config.js"></script>
+    <script src="main.js" type="module"></script>
+</body>
+</html>

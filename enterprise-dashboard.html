@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Dashboard | Human+</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">Human+</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#">Logout</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-main">
+        <div class="dashboard-container full-width">
+            <section class="upload-section card">
+                <h2>Workforce Data Intake</h2>
+                <p>Securely upload CVs for your workforce to generate a comprehensive analysis of skills, automation potential, and opportunities for strategic job redesign. </p>
+                <div class="form-group">
+                    <label for="cv-uploads">Upload CVs (.pdf, .doc, .docx) - Multiple files can be selected</label>
+                    <input type="file" id="cv-uploads" accept=".pdf,.doc,.docx" multiple>
+                </div>
+                <button id="analyze-cvs" class="cta-button">Initiate Workforce Analysis</button>
+            </section>
+
+            <div class="results-grid-enterprise">
+                <section class="analysis-section card">
+                    <h3>Workforce Automation & Augmentation Analysis</h3>
+                    <enterprise-dashboard></enterprise-dashboard>
+                </section>
+
+                <section class="recommendations-section card">
+                    <h3>Strategic Job Redesign Recommendations</h3>
+                    <job-redesign-recommendations></job-redesign-recommendations>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Human+. All rights reserved.</p>
+    </footer>
+
+    <script src="firebase-config.js"></script>
+    <script src="main.js" type="module"></script>
+</body>
+</html>

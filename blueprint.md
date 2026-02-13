@@ -1,40 +1,38 @@
+# Human+ Blueprint
 
-# Human+ Application Blueprint
+## Project Overview
 
-## Overview
+The Human+ project is a web application designed to provide AI-powered career and workforce augmentation. It has two main user types: individuals and enterprises.
 
-Human+ is a web-based application designed to be a strategic partner in AI-driven job redesign. It allows users to input job details, break down the role into specific tasks, and then receive an analysis of how AI can automate, augment, or leave tasks to humans. This helps organizations strategically redesign jobs for the future of work.
+**For Individuals:**
+- Users can upload their CV to get an analysis of their skills and career path.
+- They receive an "AI Impact Score" to understand their automation potential.
+- The application provides AI-powered career advisory and a free personality test.
+
+**For Enterprises:**
+- Companies can upload multiple CVs of their workforce.
+- The application provides a workforce analysis, including automation and augmentation potential.
+- It offers strategic job redesign recommendations.
 
 ## Implemented Features
 
-### Core Application
-*   **Job Input:** Users can input a job title and a full job description.
-*   **Task Breakdown:** An interactive table allows users to add, remove, and define specific tasks, the tools required for those tasks, and the skillsets involved.
-*   **Analysis Dashboard:** Displays the results of the job analysis with a bar chart and qualitative feedback.
-*   **Benchmark Analysis:** Compares the user's job analysis to a simulated industry knowledge base to provide context and strategic recommendations.
+- **Modern UI:** The application has a modern and professional user interface with a consistent design language across all pages.
+- **Responsive Design:** The layout adapts to different screen sizes, making it accessible on both desktop and mobile devices.
+- **Clear Navigation:** The application has a clear and intuitive navigation structure.
+- **User-Friendly Copy:** The text throughout the application is clear, concise, and guides the user.
 
-### Web Components
-*   **`<tasks-table>`:** A custom element that provides the interactive table for task input.
-*   **`<analysis-dashboard>`:** A custom element to display the analysis, including a bar chart with four categories (Automation, Augmentation, Human, and Uncertainty).
-*   **`<benchmark-analysis>`:** A new custom element to display the benchmark comparison.
+## Future Steps
 
-### Analysis Engine
-*   **`AnalysisEngine.js`:** A module containing the core logic for analyzing the job data.
-*   **Keyword-Based Analysis:** The engine uses a keyword-based approach to score tasks against four categories: automation, augmentation, human-centric, and uncertainty.
-*   **Qualitative Feedback:** Based on the analysis scores, the application provides a qualitative summary with recommendations.
-*   **Benchmark Comparison:** A new function in the analysis engine will compare the user's input to a mock knowledge base.
-
-### Knowledge Base
-*   **`LinkedInKnowledgeBase.js`:** A file containing a mock dataset of job roles, common tasks, and augmentation strategies to simulate a real-world knowledge base.
-
-### Styling
-*   **Modern CSS:** The application has a clean and modern look and feel, with a responsive layout.
-
-## Current Plan: Add Benchmark Analysis
-
-The current plan is to add a new "Benchmark Analysis" section below the analysis dashboard. This feature will compare the user's role and tasks to a simulated LinkedIn knowledge base to provide a richer analysis.
-
-*   **Create Mock Knowledge Base:** I will create a `LinkedInKnowledgeBase.js` file to house the simulated data.
-*   **Enhance Analysis Engine:** I will add a new function to the `AnalysisEngine.js` to perform the benchmark comparison.
-*   **Create Benchmark Component:** I will create a new `<benchmark-analysis>` web component to display the results.
-*   **Integrate into Application:** I will add the new component to the `index.html` and update `main.js` to orchestrate the data flow.
+- **Web Components:** Implement the functionality for the following Web Components:
+    - `individual-dashboard`
+    - `career-advisory`
+    - `personality-test`
+    - `enterprise-dashboard`
+    - `job-redesign-recommendations`
+- **Firebase Integration:** Integrate with Firebase for:
+    - User authentication (including SSO for enterprise users).
+    - Secure storage of user data and CVs.
+- **Backend Development:** Develop the backend logic for:
+    - CV parsing and analysis.
+    - Generating AI-driven recommendations and insights.
+- **Deployment:** Deploy the application to a live environment.
